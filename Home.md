@@ -16,7 +16,8 @@ The rule files are a flat text format made of rules separated by a line as shown
     .*.txt
     
     GROUP_TAG
-    ^--(?<>)
+    ^--(?<category>)
+    category
     
     EXCLUDE_LINE
     .
@@ -28,4 +29,45 @@ The rule files are a flat text format made of rules separated by a line as shown
     ^--
     
     SEARCH_MATCH
-    (?<paramater>/w+) = %search%(\W|$)
+    (?<parameter>/w+) = %search%(\W|$)
+    parameter
+
+### Rule Types
+
+Name | Description
+---- |:---:|
+EXCLUDE_FILE | Excludes a file from the search
+INCLUDE_FILE | Includes a file that was excluded
+EXCLUDE_LINE | Excludes a line from the search
+INCLUDE_LINE | Includes a line that was excluded
+GROUP_TAG | Keeps track of a category that each match is a part of
+SEARCH_MATCH | Specifies the exact format of the match and extra data to extract from that line
+
+Each rule is defined by an identifier, which must be typed exactly as it is shown above, and several lines of data that governs its function. A line must be left between each rule, this rule is not read and can be used for comments if desired.
+
+All of the `EXCLUDE_X` and `INCLUDE_X` rules are defined by just one line of data, a regex expression that is used to match the file names or lines that they apply to.
+
+The `GROUP_TAG` and `SEARCH_MATCH` rules have two lines of data, a regex that is used to match and a second line naming the columns that they add to the results table. Each one of these column names must match a corresponding named group in the regex expression, as seen in the example file. Also the `SEARCH_MATCH` rule uses the special string `%search%` to mean the search term found, it is guaranteed to match that and only that. If you need to write `%search%` without it meaning that surround part of it in a closure group e.g. `%(search)%`. **Note that if there are no columns to add for the `SEARCH_MATCH` or `GROUP_TAG` rules the data line for them must contain a single comma, as seen below.**
+
+Use `EXCLUDE_X` rules to remove as much as possible for the best performance.
+
+The order of all the rules matter, the `EXCLUDE_X` and `INCLUDE_X` rules can be used as if statements to apply certain rules to certain files or lines.
+
+    EXCLUDE_FILE
+    \.java$
+    
+    SEARCH_MATCH
+    ( |^)%search%( |$)
+    ,
+
+    EXCLUDE_FILE
+    .
+
+    INCLUDE_FILE
+    \.java$
+    
+    SEARCH_MATCH
+    (\W|^)%search%\.
+    ,
+
+This rule file will cause the `(\W|^)%search%\.` rule to be used for java source files and `( |^)%search%( |$)` to be used for every other extension type.
