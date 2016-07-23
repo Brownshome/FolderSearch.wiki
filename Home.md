@@ -71,3 +71,7 @@ The order of all the rules matter, the `EXCLUDE_X` and `INCLUDE_X` rules can be 
     ,
 
 This rule file will cause the `(\W|^)%search%\.` rule to be used for java source files and `( |^)%search%( |$)` to be used for every other extension type.
+
+###Regex
+
+This tool uses the syntax called regex to match text and extract data. For a reference to the regex syntax there are many sources easily found via google. This tool uses the Java syntax of regex, which may or may not differ from other dialects.
