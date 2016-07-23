@@ -74,4 +74,4 @@ This rule file will cause the `(\W|^)%search%\.` rule to be used for java source
 
 ###Regex
 
-This tool uses the syntax called regex to match text and extract data. For a reference to the regex syntax there are many sources easily found via google. This tool uses the Java syntax of regex, which may or may not differ from other dialects.
+This tool uses the syntax called regex to match text and extract data. For a reference to the regex syntax there are many sources easily found via google. This tool uses the Java syntax of regex, which may or may not differ from other dialects. In addition to that I found [this](http://regexr.com/) site very useful for testing expressions, although it does not support the named groups needed to extract data.
