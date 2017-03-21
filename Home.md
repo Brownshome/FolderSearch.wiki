@@ -1,12 +1,12 @@
-#Folder search usage guide
-##Basic Usage
+# Folder search usage guide
+## Basic Usage
 ![Usage Image](https://raw.githubusercontent.com/Brownshome/FolderSearch/master/UsageGuide.PNG)
 
 1. Select the folder or folders to search in, the tool will traverse all subdirectories in each folder.
 2. Select the file that contains the terms to search for.
 3. Select the search rule file to use, this file dictates what data is collected while searching. The tool searches the `./rules` directory for files matching `*.search` and attempts to parse the file. Any invalid files in this directory will cause subsequent files not to be read and an error message to be generated.
 
-##Making Rule Files
+## Making Rule Files
 The rule files are a flat text format made of rules separated by a line as shown in the example below.
     
     EXCLUDE_FILE
@@ -72,6 +72,6 @@ The order of all the rules matter, the `EXCLUDE_X` and `INCLUDE_X` rules can be 
 
 This rule file will cause the `(\W|^)%search%\.` rule to be used for java source files and `( |^)%search%( |$)` to be used for every other extension type.
 
-###Regex
+### Regex
 
 This tool uses the syntax called regex to match text and extract data. For a reference to the regex syntax there are many sources easily found via google. This tool uses the Java syntax of regex, which may or may not differ from other dialects. In addition to that I found [this](http://regexr.com/) site very useful for testing expressions, although it does not support the named groups needed to extract data.
