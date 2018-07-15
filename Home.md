@@ -29,8 +29,8 @@ The rule files are a flat text format made of rules separated by a line as shown
     ^--
     
     SEARCH_MATCH
-    (?<parameter>/w+) = %search%(\W|$)
-    parameter
+    (/w+) = %search%(\W|$)
+    parameter=1
 
 ### Rule Types
 
